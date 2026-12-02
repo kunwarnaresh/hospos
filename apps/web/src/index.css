@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+@custom-variant short (@media (max-height: 560px));
+
+/* Dark is the default for low-glare floors; `.light` is the high-contrast alternative. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --surface: #131a22;
+  --surface-2: #1c2530;
+  --line: #2c3947;
+  --fg: #eef3f8;
+  --muted: #9aabbd;
+  --brand: #f97316;
+  --brand-fg: #170a02;
+  --ok: #34d399;
+  --busy: #fbbf24;
+  --bill: #38bdf8;
+  --held: #c084fc;
+  --dirty: #f87171;
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f6f8;
+  --surface-2: #e6eaef;
+  --line: #5b6775;
+  --fg: #05080c;
+  --muted: #35414f;
+  --brand: #b04300;
+  --brand-fg: #ffffff;
+  --ok: #046c46;
+  --busy: #8a4b00;
+  --bill: #045a8d;
+  --held: #6b21a8;
+  --dirty: #b00020;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-ok: var(--ok);
+  --color-busy: var(--busy);
+  --color-bill: var(--bill);
+  --color-held: var(--held);
+  --color-dirty: var(--dirty);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--bill);
+    outline-offset: 2px;
+  }
+}
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  #root,
+  [data-radix-portal],
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block;
+    color: #000;
+    background: #fff;
+  }
+
+  html,
+  body {
+    height: auto;
+    background: #fff;
+  }
+
+  /* Receipt printer tickets: black only, monospaced so columns line up. */
+  .ticket {
+    width: 72mm;
+    font: 12px/1.35 ui-monospace, Consolas, 'Courier New', monospace;
+    break-after: page;
+  }
+  .paper-58 .ticket {
+    width: 48mm;
+    font-size: 10px;
+  }
+  .ticket table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ticket th {
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 1px solid #000;
+  }
+  .ticket td,
+  .ticket th {
+    padding: 0 0 0 1.5mm;
+    vertical-align: top;
+  }
+  .ticket td:first-child,
+  .ticket th:first-child {
+    padding-left: 0;
+  }
+  .p-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2mm;
+  }
+  .p-num {
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .p-center { text-align: center; }
+  .p-strong { font-weight: 700; }
+  .p-small { font-size: 0.85em; }
+  .p-brand { font-size: 1.6em; font-weight: 800; line-height: 1.15; text-transform: uppercase; }
+  .p-title { font-size: 1.25em; font-weight: 800; letter-spacing: 0.08em; }
+  .p-big { font-size: 1.5em; font-weight: 800; }
+  .p-total { font-size: 1.35em; font-weight: 800; }
+  .p-banner {
+    margin: 1mm 0;
+    padding: 0.5mm 0;
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .p-rule { margin: 1.2mm 0; border: 0; border-top: 1px dashed #000; }
+  .p-rule-double { border-top: 3px double #000; }
+  .p-line td { font-weight: 700; padding-top: 0.8mm; }
+  .p-sub td { font-size: 0.85em; padding-left: 2mm; }
+  .p-kot-line td { font-size: 1.3em; font-weight: 800; padding-top: 1mm; }
+  .p-kot td { font-size: 1.1em; }
+  .p-tax { font-size: 0.9em; }
+  .p-qr { display: block; width: 36mm; height: 36mm; margin: 1mm auto; }
+  .p-notes p { margin: 0.8mm 0; font-size: 0.85em; }
+  .p-sign { text-align: right; }
+  .p-only58 { display: none; }
+  .paper-58 .p-rate,
+  .paper-58 .p-split { display: none; }
+  .paper-58 .p-only58 { display: inline; }
+  .paper-58 .p-qr { width: 30mm; height: 30mm; }
+
+  /* Reports on A4. */
+  .sheet {
+    page: report;
+    font: 10pt/1.4 system-ui, 'Segoe UI', Arial, sans-serif;
+    color: #000;
+  }
+  .s-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #000;
+  }
+  .s-brand { font-size: 16pt; font-weight: 800; }
+  .s-right { text-align: right; }
+  .s-group { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; }
+  .s-title { font-size: 14pt; font-weight: 700; }
+  .s-hint { font-size: 8.5pt; margin: 3mm 0; }
+  .s-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .s-table th {
+    text-align: left;
+    border-bottom: 1.5px solid #000;
+    padding: 1.5mm 2mm;
+  }
+  .s-table td { padding: 1.2mm 2mm; border-bottom: 0.5px solid #999; }
+  .s-table tr { break-inside: avoid; }
+  .s-table tfoot td { font-weight: 700; border-top: 1.5px solid #000; border-bottom: 3px double #000; }
+  .s-foot { margin-top: 4mm; font-size: 8pt; }
+
+  @page {
+    margin: 2mm;
+  }
+  @page report {
+    size: A4;
+    margin: 14mm 12mm;
+    @bottom-right { content: 'Page ' counter(page) ' of ' counter(pages); font-size: 8pt; }
+  }
+}

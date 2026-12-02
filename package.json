@@ -1,0 +1,24 @@
+{
+  "name": "hospos",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "db"
+  ],
+  "scripts": {
+    "dev": "tsx apps/api/scripts/dev.ts",
+    "dev:web": "npm run dev -w @hospos/web",
+    "build": "npm run build -w @hospos/web",
+    "start": "npm run start -w @hospos/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @hospos/web",
+    "db:migrate": "npm run migrate -w @hospos/db",
+    "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

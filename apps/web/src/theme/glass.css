@@ -1,0 +1,153 @@
+/*
+ * HosPOS glass theme. Import after index.css; no component changes are needed.
+ *
+ * - Dark theme only. `.light` stays the solid, high-contrast alternative.
+ * - Screen only, so printed tickets and invoices are untouched.
+ * - Never sets `transform` (dnd-kit and the canvas scale own it) or
+ *   `box-shadow` on tables (the selection and drop rings use it).
+ */
+
+@media screen {
+  :root:not(.light) {
+    --bg: #070816;
+    --surface: rgb(255 255 255 / 0.065);
+    --surface-2: rgb(255 255 255 / 0.11);
+    --line: rgb(255 255 255 / 0.18);
+    --fg: #f4f6ff;
+    --muted: #bcc4e0;
+  }
+
+  /* ── Aurora backdrop ─────────────────────────────────────────────── */
+
+  :root:not(.light) body::before,
+  :root:not(.light) body::after {
+    content: '';
+    position: fixed;
+    inset: -20vmax;
+    z-index: -1;
+    pointer-events: none;
+    /* Deliberately still: a moving backdrop under blurred panels kept redrawing
+       the whole screen, which cost a terminal processor time while idle. */
+  }
+
+  :root:not(.light) body::before {
+    background:
+      radial-gradient(38vmax circle at 22% 24%, rgb(106 60 255 / 0.5), transparent 70%),
+      radial-gradient(34vmax circle at 76% 78%, rgb(18 201 192 / 0.32), transparent 70%);
+  }
+
+  :root:not(.light) body::after {
+    background:
+      radial-gradient(32vmax circle at 80% 20%, rgb(255 77 141 / 0.34), transparent 70%),
+      radial-gradient(36vmax circle at 28% 80%, rgb(249 115 22 / 0.3), transparent 70%);
+  }
+
+  /* ── Frosted surfaces: large areas only, to stay fast on terminals ── */
+
+  :root:not(.light) #root header,
+  :root:not(.light) #root aside {
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 44px -30px rgb(0 0 0 / 0.8);
+    background-image: linear-gradient(145deg, rgb(255 255 255 / 0.07), transparent 55%);
+  }
+
+  /* Panels hold small coloured text, so they dim the aurora behind them. */
+  :root:not(.light) #root aside {
+    background-color: rgb(11 13 30 / 0.74);
+  }
+
+  /* Dialogs and toasts sit over busy content, so they stay mostly opaque. */
+  :root:not(.light) [role='dialog'],
+  :root:not(.light) [aria-live] > button {
+    background-color: rgb(20 23 48 / 0.82);
+    background-image: linear-gradient(145deg, rgb(255 255 255 / 0.1), transparent 48%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+  }
+
+  /* `scale`, not `transform`: the dialog is centred with `translate`. */
+  :root:not(.light) [role='dialog'] {
+    animation: glass-pop 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.2) backwards;
+  }
+
+  :root:not(.light) [aria-live] > button {
+    animation: glass-pop 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.2) backwards;
+  }
+
+  @keyframes glass-pop {
+    from { opacity: 0; scale: 0.94; }
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+
+  :root:not(.light) button.bg-brand,
+  :root:not(.light) a.bg-brand {
+    border-color: transparent;
+    background-image: linear-gradient(110deg, #ffb547, #ff6fa8);
+    background-origin: border-box;
+    box-shadow: 0 12px 28px -14px #ff5fa2;
+  }
+
+  :root:not(.light) button {
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, filter 0.2s,
+      scale 0.15s;
+  }
+
+  :root:not(.light) button:not(:disabled):active { scale: 0.97; }
+  :root:not(.light) button.bg-brand:hover { filter: brightness(1.1) saturate(1.1); }
+
+  /* ── Tables: status glow and pointer light ───────────────────────── */
+
+  [data-testid^='table-'] { --st: var(--dirty); }
+  [data-testid^='table-'][data-status='AVAILABLE'] { --st: var(--ok); }
+  [data-testid^='table-'][data-status='OCCUPIED'] { --st: var(--busy); }
+  [data-testid^='table-'][data-status='KOT_RUNNING'] { --st: var(--brand); }
+  [data-testid^='table-'][data-status='BILL_PRINTED'] { --st: var(--bill); }
+  [data-testid^='table-'][data-status='RESERVED'] { --st: var(--held); }
+
+  /* Canvas tables paint on the aria-hidden face; grid tiles paint on themselves. */
+  :root:not(.light) [data-testid^='table-'] > div[aria-hidden],
+  :root:not(.light) li > [data-testid^='table-'] {
+    background-image:
+      radial-gradient(130px circle at var(--mx, -999px) var(--my, -999px),
+        rgb(255 255 255 / 0.1), transparent 70%),
+      linear-gradient(150deg, rgb(255 255 255 / 0.14), transparent 55%);
+    filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--st) 38%, transparent));
+    transition: filter 0.25s;
+  }
+
+  :root:not(.light) [data-testid^='table-']:hover > div[aria-hidden],
+  :root:not(.light) li > [data-testid^='table-']:hover {
+    filter: drop-shadow(0 12px 22px color-mix(in srgb, var(--st) 75%, transparent))
+      brightness(1.04);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  :root [role='dialog'],
+  :root [aria-live] > button {
+    animation: none !important;
+  }
+
+  :root button { transition: none !important; }
+}
+
+@media screen and (prefers-reduced-transparency: reduce) {
+  :root:not(.light) {
+    --surface: #151832;
+    --surface-2: #20244a;
+  }
+
+  :root:not(.light) body::before,
+  :root:not(.light) body::after { display: none; }
+
+  :root:not(.light) #root header,
+  :root:not(.light) #root aside,
+  :root:not(.light) [role='dialog'],
+  :root:not(.light) [aria-live] > button {
+    background-color: #151832;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

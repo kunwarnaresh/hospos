@@ -1,0 +1,31 @@
+{
+  "name": "@hospos/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@hospos/db": "*",
+    "@hospos/domain": "*",
+    "@hospos/shared": "*",
+    "fastify": "^5.12.8",
+    "immer": "^11.2.13",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}

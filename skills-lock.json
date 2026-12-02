@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b"
+    },
+    "unslop": {
+      "source": "devantler-tech/agent-plugins",
+      "commit": "c814a8bb2db540e8d94105bdb0cbde0334dffdc9",
+      "sourceType": "github",
+      "skillPath": "plugins/agentic-engineering/skills/unslop/SKILL.md",
+      "computedHash": "9ff8166b45087d57f7afe2cff7ea72d6f557928ef364fbd4ba0b1526b0a2546e"
+    }
+  }
+}
